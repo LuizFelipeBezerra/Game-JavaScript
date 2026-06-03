@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Press Start 2P', monospace;
+    text-transform: uppercase;
+    user-select: none;
+}
+
+body {
+    background-color: #0b0714;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('fundo_parede.png');
+    background-size: 128px 128px;
+    background-repeat: repeat;
+    border: 24px solid #160f24;
+    box-shadow: inset 0 0 200px #000, 0 0 50px rgba(106, 13, 173, 0.3);
+    overflow: hidden;
+}
+
+#parallax-fog {
+    position: absolute;
+    width: 200vw;
+    height: 100vh;
+    background-image: url('nevoa_parallax.png');
+    background-size: cover;
+    top: 0;
+    left: 0;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 2;
+}
+
+#hud {
+    position: absolute;
+    top: 40px;
+    left: 50px;
+    right: 50px;
+    display: flex;
+    justify-content: space-between;
+    color: #c09fed;
+    font-size: 24px;
+    text-shadow: 4px 4px #000;
+    z-index: 10;
+}
+
+#player {
+    position: absolute;
+    width: 120px;
+    height: 130px;
+    left: 100px;
+    top: 50%;
+    object-fit: contain;
+    z-index: 5;
+}
+
+.obstacle-spike {
+    position: absolute;
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    z-index: 4;
+}
+
+#collectible {
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    z-index: 3;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(28, 15, 48, 0.96) 0%, rgba(8, 4, 15, 0.99) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.menu-card {
+    background-color: rgba(18, 10, 31, 0.9);
+    border: 6px solid #4a2574;
+    padding: 50px 70px;
+    border-radius: 4px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 0 40px rgba(157, 78, 221, 0.15);
+    text-align: center;
+    max-width: 900px;
+    animation: cardFloat 4s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.screen h1 {
+    font-size: 42px;
+    line-height: 1.3;
+    margin-bottom: 25px;
+    color: #e0aaff;
+    text-shadow: 4px 4px 0px #160f24, 0 0 15px rgba(224, 170, 255, 0.3);
+}
+
+.screen .subtitle {
+    font-size: 16px;
+    color: #ff758f;
+    margin-bottom: 35px;
+}
+
+.screen .instructions {
+    font-size: 14px;
+    margin-bottom: 50px;
+    color: #c09fed;
+    line-height: 1.8;
+}
+
+#game-over-screen h1 {
+    color: #ff4d6d;
+    text-shadow: 4px 4px 0px #08040f;
+}
+
+#game-over-reason {
+    font-size: 16px;
+    margin-bottom: 40px;
+    color: #c09fed;
+    line-height: 1.6;
+}
+
+.btn {
+    background-color: #3c096c;
+    color: #e0aaff;
+    border: 4px solid #7b2cbf;
+    padding: 22px 60px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 10px 0 #10002b;
+    transition: all 0.1s ease;
+}
+
+.btn:hover {
+    background-color: #5a189a;
+    border-color: #e0aaff;
+}
+
+.btn:active {
+    transform: translateY(6px);
+    box-shadow: 0 4px 0 #10002b;
+    background-color: #7b2cbf;
+}
+
+.hidden {
+    display: none !important;
+}

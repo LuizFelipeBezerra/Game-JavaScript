@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecos do Limbo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+        
+        <div id="hud">
+            <div id="item-counter">ALMAS: 0</div>
+            <div id="room-counter">DISTRITO: 1</div>
+            <div id="timer">ESSENCIA: 30S</div>
+        </div>
+
+        <div id="parallax-fog"></div>
+
+        <img id="player" src="boneco.png" alt="Jogador">
+        <img id="collectible" src="calice.png" alt="Item">
+        
+        <div id="obstacles-container"></div>
+
+        <div id="start-screen" class="screen">
+            <div class="menu-card">
+                <h1>ECOS DO LIMBO</h1>
+                <p class="subtitle">SOBREVIVA AO TORMENTO FANTASMAGORICO</p>
+                <p class="instructions">Flutue pela escuridao coletando almas perdidas. Use WASD ou Setas para se mover. Desvie das ameacas espectrais que ricocheteiam no cenario antes que sua essencia evapore.</p>
+                <button class="btn" onclick="startGame()">ENTRAR NO LIMBO</button>
+            </div>
+        </div>
+
+        <div id="game-over-screen" class="screen hidden">
+            <div class="menu-card">
+                <h1>ESSENCIA DISSIPADA</h1>
+                <p id="game-over-reason">Sua alma foi consumida pelo vazio eterno.</p>
+                <button class="btn" onclick="restartGame()">REINICIAR RITUAL</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
